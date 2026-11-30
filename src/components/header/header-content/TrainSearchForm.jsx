@@ -10,7 +10,9 @@ import InputDateWhere from './inputData/InputDateWhere';
 import InputDateWhereFrom from './inputData/InputDateWhereFrom';
 
 import FetchCity from '../../../api/FetchCity';
-// import fetchDirection from '../../../api/fetchDirection';
+import FetchDirection from '../../../api/FetchDirection';
+
+import { useNavigate } from 'react-router-dom';
 
 const TrainSearchForm = () => {
   const { cities } = useSelector((state) => state.cities);  // console.log(cities);
@@ -19,6 +21,8 @@ const TrainSearchForm = () => {
   const { direction } = useSelector((state) => state.direction);
   
   const dispatch = useDispatch();
+
+  const navigate = useNavigate();
 
   // Инпуты
   const [inputWhereFrom__value, setInputWhereFrom__value] = useState('');
@@ -64,8 +68,8 @@ const TrainSearchForm = () => {
 
   
   
-  // const [inputDateWhereFrom__value, setInputDateWhereFrom__value] = useState('');
-  // const [inputDateWhere__value, setInputDateWhere__value] = useState('');
+  const [inputDateWhereFrom__value, setInputDateWhereFrom__value] = useState('');
+  const [inputDateWhere__value, setInputDateWhere__value] = useState('');
 
   // // - Работат
   // useEffect(() => {
@@ -95,19 +99,28 @@ const TrainSearchForm = () => {
     // const inputDateFrom = target.querySelectorAll('.input_date-form')[0];
     // const inputDateTo = target.querySelectorAll('.input_date-form')[1];
 
-    // const objDirection = {
-    //   nameCityFrom: inputFrom.value,
-    //   idCityFrom: inputFrom.id,
-    //   nameCityTo: inputTo.value,
-    //   idCityTo: inputTo.id,
-    //   DateFrom: inputDateFrom.value,
-    //   DateTo: inputDateTo.value,
-    // }
+    const objDirection = {
+      nameCityFrom: objCity1.nameCity,
+      idCityFrom: objCity1.idCity,
+      nameCityTo: objCity2.nameCity,
+      idCityTo: objCity2.idCity,
+      // nameCityFrom: inputFrom.value,
+      // idCityFrom: inputFrom.id,
+      // nameCityTo: inputTo.value,
+      // idCityTo: inputTo.id,
+      // DateFrom: inputDateFrom.value,
+      // DateTo: inputDateTo.value,
+      DateFrom: inputDateWhereFrom__value, // inputDateWhereFrom__value
+      DateTo: inputDateWhere__value, // inputDateWhere__value
+    }
     
     // console.log(objDirection);    // console.log(objDirection.DateTo);
 
     //     // Теперь нужно сделать запрос fetch
-    // dispatch(fetchDirection(objDirection));
+    dispatch(FetchDirection(objDirection));
+    
+    
+    navigate('/ChoiceOfTrain'); // Переходим на страницу '/about'
   };
 
   return (
@@ -120,6 +133,7 @@ const TrainSearchForm = () => {
               setInputWhereFrom={setInputWhereFrom__value} 
               inputWhereFrom={inputWhereFrom__value}
               cities={cities}
+              // objCity1={objCity1}
              />
             <InputsDirection2 
               setInputWhere={setInputWhere__value} 
@@ -131,8 +145,8 @@ const TrainSearchForm = () => {
         <div className='dates-of-the-directions'>
           <h4 className='title-form'>Дата</h4>
           <div className='inputs__dates'>
-            {/* <InputDateWhereFrom DateWhereFrom={setInputDateWhereFrom__value} /> */}
-            {/* <InputDateWhere DateWhere={setInputDateWhere__value} /> */}
+            <InputDateWhereFrom DateWhereFrom={setInputDateWhereFrom__value} />
+            <InputDateWhere DateWhere={setInputDateWhere__value} />
           </div>
         </div>
         

@@ -1,5 +1,5 @@
-import { createSlice } from '@reduxjs/toolkit';
-import fetchCity from '../api/fetchCity';
+import { createSlice } from '@reduxjs/toolkit';// import fetchCity from '../api/fetchCity';
+import FetchCity from '../api/FetchCity';
 
 const initialState = {
   cities: [],
@@ -25,13 +25,13 @@ const citiesSlice = createSlice({
   extraReducers: (builder) => {
     builder
       // Обработка начала загрузки (pending)
-      .addCase(fetchCity.pending, (state) => {        // console.log('Обработка начала загрузки (pending)');
+      .addCase(FetchCity.pending, (state) => {        // console.log('Обработка начала загрузки (pending)');
         state.isLoading = true;
         state.isError = false; // Сбрасываем флаг ошибки при новом запросе
         state.error = '';
       })
       // Обработка успешной загрузки (fulfilled)
-      .addCase(fetchCity.fulfilled, (state, action) => {        // console.log('Обработка успешной загрузки (fulfilled)');
+      .addCase(FetchCity.fulfilled, (state, action) => {        // console.log('Обработка успешной загрузки (fulfilled)');
         state.isLoading = false;
         state.isError = false;
         if (action.payload === undefined) {
@@ -40,7 +40,7 @@ const citiesSlice = createSlice({
         state.cities = action.payload;
       })
       // Обработка ошибки (rejected)
-      .addCase(fetchCity.rejected, (state, action) => {
+      .addCase(FetchCity.rejected, (state, action) => {
         console.log('Обработка ошибки (rejected)');
         state.isLoading = false;
         state.isError = true;
