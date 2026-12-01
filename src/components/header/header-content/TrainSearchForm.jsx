@@ -47,7 +47,7 @@ const TrainSearchForm = () => {
   useEffect(() => {
     // console.log(direction);
     if (direction.items) {
-      console.log(direction.items);
+      // console.log(direction.items);
     }
   }, [direction]);
 

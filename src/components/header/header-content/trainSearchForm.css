@@ -8,7 +8,7 @@
 
   border: 1px solid black;
   padding: 5px;
-  margin: 5px;
+  margin: 25px 15px 0 15px;
   background: rgba(0, 0, 0, 0.4);
   color: white;
   padding: 10px 5px;
@@ -41,7 +41,7 @@
 }
 /*  */
 
-.inputs__directions {
+.inputs__directions, .inputs__dates {
   display: flex;
   justify-content: center;
 }

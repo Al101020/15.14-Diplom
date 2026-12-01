@@ -1,4 +1,45 @@
 .BodyOfTrain {
-  background-color: white;
+  display: flex;
+  background-color: rgb(236, 234, 234);
   min-height: 100px;
+  padding: 30px 50px 30px 50px;
+  margin: 0 0 0 0;
+}
+
+.left-side {
+  min-width: 250px;
+  min-height: 50px;
+  /* border: 1px solid black; */
+  margin: 0 5px 0 0;
+  padding: 0 auto;
+  /* text-align: center; */
+}
+
+.left-side .selection-panel {
+  width: 170px;
+  min-height: 50px;
+  background-color: black;
+  color: white;
+  padding: 10px;
+  margin: 0 auto;
+}
+
+.info {
+  color: grey;
+}
+
+.right-side {
+  /* min-width: 550px; */
+  width: 100%;
+  min-height: 50px;
+  /* border: 1px solid black; */
+  margin: 0 0 0 5px;
+}
+
+.item-train {
+  margin: 5px 0;
+  padding: 5px;
+  background-color: white;
+  border: 1px solid grey;
+  /* border-radius: 4px; */
 }

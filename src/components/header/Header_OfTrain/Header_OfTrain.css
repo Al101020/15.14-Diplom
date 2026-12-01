@@ -1,0 +1,24 @@
+
+/* . */
+.header-of-train {
+  /* background-image: url('../../assets/banner-2.png'); */
+  background-image: url('../../../assets/banner-2.png');
+  /* background-color: #ffa800; */
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  margin: 0 0 0 0;
+}
+
+.header-of-train .form-search .btn_search-form {
+  height: 25px;
+  margin-top: 60px;
+  /* margin: 30px 40px; */
+}
+
+.header-of-train .form-search {
+  display: flex;
+  max-width: 750px;
+  margin: 0 auto;
+  margin-top: 50px;
+}
