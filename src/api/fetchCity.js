@@ -1,8 +1,8 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
 const FetchCity = createAsyncThunk(
-  'citiesSearch/FetchCity', // 'citiesSearch'
-  async (part, thunkAPI) => {
+  'citiesSearch/FetchCity',
+  async (part, thunkAPI) => {    // console.log(part);
     try {
       if (part === undefined) {
         console.log(part + ' part === undefined');

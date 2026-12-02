@@ -81,7 +81,7 @@ const Feedback = () => {
 
   return (
     <div className='feedback'>
-      <h3>Отзывы</h3>
+      <h3 id='feedback'>Отзывы</h3>
       {theReviewsShown.length === 0 ? <Loading /> : <></>}
 
       <div className='feedbacks__visible' id='feedbacks-div'>
@@ -106,31 +106,6 @@ const Feedback = () => {
       </div>
     </div>
   );
-  // return (
-  //   <div className='feedback'>
-  //     <h3>Отзывы</h3>
-  //     <div className='feedbacks__visible' id='feedbacks-div'>
-  //       {theReviewsShown.map((Feedback, idF) => (
-  //         <div className='feedbacks-item' key={idF}>
-  //           <img src={Feedback.src} className='feedbacks-item-img' />
-  //           <div>
-  //             <div>{Feedback.user}</div>
-  //             <div>{Feedback.text}</div>
-  //           </div>
-  //         </div>
-  //       ))}
-  //     </div>
-  //     <div className='feedbacks-points'>
-  //       {[...Array(5)].map((point, idP) => (<div
-  //         className={`feedbacks-point${
-  //           idP === activePoint ? ' feedbacks-point_active' : ''
-  //         }`} 
-  //         key={idP}
-  //         onClick={() => showReview(idP)}
-  //       ></div>))}
-  //     </div>
-  //   </div>
-  // );
 };
 
 export default Feedback;

@@ -44,15 +44,11 @@ const TrainSearchForm = () => {
   }, [objCity2]);
 
   // - direction
-  useEffect(() => {
-    // console.log(direction);
-    if (direction.items) {
-      // console.log(direction.items);
-    }
+  useEffect(() => { 
   }, [direction]);
 
   // inputWhere__value - Работат
-  useEffect(() => {
+  useEffect(() => {    // console.log(inputWhereFrom__value);
     if (inputWhereFrom__value === '' || inputWhereFrom__value.length === 0) {
       return;
     }; 
@@ -66,8 +62,6 @@ const TrainSearchForm = () => {
     dispatch(FetchCity(inputWhere__value));
   }, [inputWhere__value]);
 
-  
-  
   const [inputDateWhereFrom__value, setInputDateWhereFrom__value] = useState('');
   const [inputDateWhere__value, setInputDateWhere__value] = useState('');
 
@@ -89,38 +83,20 @@ const TrainSearchForm = () => {
   
   const handleOnSubmit = (e) => {
     e.preventDefault();
-    // Нужно достать из хранилища id-городов
-
-    // const target = e.target;    // console.log(target);
-    //     // Направления
-    // const inputFrom = target.querySelectorAll('.div-input__direction')[0].children[0];
-    // const inputTo = target.querySelectorAll('.div-input__direction')[1].children[0];
-    //     // Даты
-    // const inputDateFrom = target.querySelectorAll('.input_date-form')[0];
-    // const inputDateTo = target.querySelectorAll('.input_date-form')[1];
 
     const objDirection = {
       nameCityFrom: objCity1.nameCity,
       idCityFrom: objCity1.idCity,
       nameCityTo: objCity2.nameCity,
       idCityTo: objCity2.idCity,
-      // nameCityFrom: inputFrom.value,
-      // idCityFrom: inputFrom.id,
-      // nameCityTo: inputTo.value,
-      // idCityTo: inputTo.id,
-      // DateFrom: inputDateFrom.value,
-      // DateTo: inputDateTo.value,
       DateFrom: inputDateWhereFrom__value, // inputDateWhereFrom__value
       DateTo: inputDateWhere__value, // inputDateWhere__value
-    }
-    
-    // console.log(objDirection);    // console.log(objDirection.DateTo);
+    }    // console.log(objDirection);    // console.log(objDirection.DateTo);
 
-    //     // Теперь нужно сделать запрос fetch
+        // Теперь нужно сделать запрос fetch
     dispatch(FetchDirection(objDirection));
     
-    
-    navigate('/ChoiceOfTrain'); // Переходим на страницу '/about'
+    navigate('/ChoiceOfTrain'); // Переходим на страницу
   };
 
   return (

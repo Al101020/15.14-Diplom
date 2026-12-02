@@ -10,8 +10,7 @@ const Tooltip = (props) => {
         <div className='tooltip__info'>Начните вводить</div>
       </div>    
     );
-  } else if (cities.length > 0 ) {
-    // console.log(cities);
+  } else if (cities.length > 0 ) {    // console.log(cities);
     return (
       <ul className='tooltip'>
         {cities.map((city, idC) => (

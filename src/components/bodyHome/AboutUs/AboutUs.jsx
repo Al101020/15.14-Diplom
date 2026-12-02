@@ -1,7 +1,7 @@
 const AboutUs = () => {
   return (
     <div className='about-us'>
-      <h3>О нас</h3>
+      <h3 id='about-us'>О нас</h3>
       <div className='flex'>
         <div className='orangeLine'></div>
         <div>

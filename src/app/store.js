@@ -1,6 +1,4 @@
-// import { combineReducers } from 'redux';
-import { configureStore } from '@reduxjs/toolkit';
-
+import { configureStore } from '@reduxjs/toolkit';// import { combineReducers } from 'redux';
 import citiesReducer from '../reducer/citiesSlice';
 import directionReducer from '../reducer/directionSlice';
 import city1Reducer from '../reducer/city1Slice';

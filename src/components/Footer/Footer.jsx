@@ -6,7 +6,7 @@ import FooterBottom from './FooterBottom/FooterBottom';
 const Footer = () => {
   return (
     <>
-      <div className='footer'>
+      <div className='footer' id='footer'>
         <Contacts />
         <Subscription />
       </div>

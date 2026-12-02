@@ -38,9 +38,7 @@ const InputsDirection2 = (props) => {
     }
   }, [obj2]);
 
-  const onClickA = (e) => {
-    
-    // console.log('- начало-onClickA -');
+  const onClickA = (e) => {    // console.log('- начало-onClickA -');
     const target = e.target;
     const li = e.target.parentElement;
 
@@ -55,9 +53,7 @@ const InputsDirection2 = (props) => {
         // Подставляем выбранное значение в инпут
     const input = target.closest('.div-input__direction').children[0];
     input.value = nameCity;    // console.log(input);
-    
-    // console.log('- конец-onClickA -');
-  };
+    };    // console.log('- конец-onClickA -');
 
   return (
     <div className='div-input__direction' style={{ position: 'relative' }}>
@@ -71,10 +67,3 @@ const InputsDirection2 = (props) => {
 };
   
 export default InputsDirection2;
-
-
-// return (
-  //   <div className='input__directionы' style={{ position: 'relative' }}>
-  //     <Input props={props2} />
-  //   </div>
-  // );

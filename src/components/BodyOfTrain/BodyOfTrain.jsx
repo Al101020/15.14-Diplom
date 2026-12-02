@@ -10,8 +10,12 @@ const BodyOfTrain = () => {    // console.log('kbivuyvtuc');
     <div className='BodyOfTrain'>
       <div className='left-side'>
         <div className='selection-panel'>
-          <p>Дата поездки</p>
-          <input type='text' />
+          <div className='selection-panel-dates'>
+            <p>Дата поездки</p>
+            <input type='date' />
+            <p>Дата возвращения</p>
+            <input type='date' />
+          </div>
         </div>
       </div>
       <div className='right-side'>

@@ -7,18 +7,15 @@ import Tooltip from './tooltip';
 
 let obj1;
 
-const InputsDirection1 = (props) => {
-      // console.log(props);
+const InputsDirection1 = (props) => {      // console.log(props.setInputWhereFrom);
   const dispatch = useDispatch();
 
   const [showTooltip, setShowTooltip] = useState(false);
-
-  // const objCity1=props.objCity1;
   
   const setInputWhereFrom__value = props.setInputWhereFrom;
   const cities = props.cities;
 
-  const handleChangeWhere = (e) => {
+  const handleChangeWhere = (e) => {    // console.log('handleChangeWhere');
     setInputWhereFrom__value(e.target.value);
   };
 
@@ -41,9 +38,7 @@ const InputsDirection1 = (props) => {
     }
   }, [obj1]);
 
-  const onClickA = (e) => {
-    
-    // console.log('- начало-onClickA -');
+  const onClickA = (e) => {    // console.log('- начало-onClickA -');
     const target = e.target;
     const li = e.target.parentElement;
 
@@ -58,10 +53,8 @@ const InputsDirection1 = (props) => {
         // Подставляем выбранное значение в инпут
     const input = target.closest('.div-input__direction').children[0];
     input.value = nameCity;    // console.log(input);
-    
-    // console.log('- конец-onClickA -');
-  };
-
+  }; // console.log('- конец-onClickA -');
+  
   return (
     <div className='div-input__direction' style={{ position: 'relative' }}>
       <Input props={props1} />

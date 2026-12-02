@@ -16,7 +16,7 @@ const HowItWorks = () => {
   return (
     <div className='how-it-works'>
       <div className='description__header'>
-        <h3>Как это работает</h3>
+        <h3 id='how-it-works'>Как это работает</h3>
         <button onClick={btnClick} id='btnLearnMore'>Узнать больше</button>
       </div>
       
