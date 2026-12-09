@@ -27,8 +27,13 @@ const Menu = () => {
 
   useEffect(() => {
     // Проверяем, что мы действительно на главной странице
-    if (location.pathname === '/') {
-      console.log('Мы на главной странице');
+    console.log('Hash:', location.hash);
+    if (location.pathname === '/') {      // console.log('Мы на главной странице');
+      console.log(location.hash);
+      if (location.hash !== '') {  // console.log('Hash:', location.hash);// Текущий хэш
+        const hash = location.hash.split('#')[1];      
+        console.log(hash);
+      }
     }
   }, [isHomePage]);
 
