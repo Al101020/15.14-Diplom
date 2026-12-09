@@ -1,6 +1,6 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
-const FetchDirection = createAsyncThunk(
+const fetchDirection = createAsyncThunk(
   'directionSearch/fetchDirection',
   async (objDirection, thunkAPI) => {
     
@@ -36,7 +36,7 @@ const FetchDirection = createAsyncThunk(
         // if(data === '' || data.length === 0) {// console.log('1111111');
         //   return;
         // }
-        console.log(data);
+        // console.log(data);
         return data;
       }
     } catch (error) {
@@ -45,4 +45,4 @@ const FetchDirection = createAsyncThunk(
   }
 );
 
-export default FetchDirection;
+export default fetchDirection;

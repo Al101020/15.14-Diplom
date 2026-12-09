@@ -9,8 +9,8 @@ import InputsDirection2 from './inputsDirections/InputsDirection2';
 import InputDateWhere from './inputData/InputDateWhere';
 import InputDateWhereFrom from './inputData/InputDateWhereFrom';
 
-import FetchCity from '../../../api/FetchCity';
-import FetchDirection from '../../../api/FetchDirection';
+import fetchCity from '../../../api/fetchCity';
+import fetchDirection from '../../../api/fetchDirection';
 
 import { useNavigate } from 'react-router-dom';
 
@@ -33,14 +33,14 @@ const TrainSearchForm = () => {
     if (objCity1 === null) {
       return;
     }
-    console.log(objCity1);
+    // console.log(objCity1);
   }, [objCity1]);
 
   useEffect(() => {
     if (objCity2 === null) {
       return;
     }
-    console.log(objCity2);
+    // console.log(objCity2);
   }, [objCity2]);
 
   // - direction
@@ -52,23 +52,26 @@ const TrainSearchForm = () => {
     if (inputWhereFrom__value === '' || inputWhereFrom__value.length === 0) {
       return;
     }; 
-    dispatch(FetchCity(inputWhereFrom__value));
+    dispatch(fetchCity(inputWhereFrom__value));
   }, [inputWhereFrom__value]);
 
   useEffect(() => {
     if (inputWhere__value === '' || inputWhere__value.length === 0) {
       return;
     }    
-    dispatch(FetchCity(inputWhere__value));
+    dispatch(fetchCity(inputWhere__value));
   }, [inputWhere__value]);
 
   const [inputDateWhereFrom__value, setInputDateWhereFrom__value] = useState('');
   const [inputDateWhere__value, setInputDateWhere__value] = useState('');
 
   // // - Работат
-  // useEffect(() => {
-  //   console.log(inputDateWhereFrom__value);
-  // }, [inputDateWhereFrom__value]); 
+  useEffect(() => {
+    if (inputDateWhereFrom__value === '') {
+      return;
+    }
+    console.log(inputDateWhereFrom__value);
+  }, [inputDateWhereFrom__value]); 
   
   // useEffect(() => {
   //   console.log(inputDateWhere__value);
@@ -94,7 +97,7 @@ const TrainSearchForm = () => {
     }    // console.log(objDirection);    // console.log(objDirection.DateTo);
 
         // Теперь нужно сделать запрос fetch
-    dispatch(FetchDirection(objDirection));
+    dispatch(fetchDirection(objDirection));
     
     navigate('/ChoiceOfTrain'); // Переходим на страницу
   };

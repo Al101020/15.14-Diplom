@@ -1,10 +1,36 @@
+import {  useSelector } from 'react-redux'; // useDispatch,
 import './tooltip.css';
+import Loading from '../../../Loading/Loading';
+
 
 const Tooltip = (props) => {
   const cities = props.cities;
-  const onClickA = props.onClickA;
+  const onClickA = props.onClickA;  
 
-  if (cities.length === 0 ) {
+  const { isLoading, isError, error } = useSelector(state => state.cities);
+
+  //
+  // const inputWhereFrom = props.inputWhereFrom;
+  // // console.log(inputWhereFrom);
+  // if (!inputWhereFrom === '') {
+  //   console.log(inputWhereFrom);
+  // }
+
+  const { theSearchIsEqualToZero } = useSelector(state => state.cities);
+
+  if (theSearchIsEqualToZero) {
+    return (
+      <div className='tooltip'>
+        <div style={{color: 'red'}}>Ничего не найдено</div>
+      </div>    
+    );
+  } else if (isLoading) {
+    return (
+      <div className='tooltip'>
+        <Loading />
+      </div>    
+    );
+  } else if (cities.length === 0 ) {
     return (
       <div className='tooltip'>
         <div className='tooltip__info'>Начните вводить</div>

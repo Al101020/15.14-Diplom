@@ -3,16 +3,20 @@ import {  useDispatch } from 'react-redux'; // , useSelector
 import { cityAdd } from '../../../../reducer/city2Slice';
 
 import Input from './Input/Input';
-import Tooltip from './tooltip';
+import Tooltip from './Tooltip';
 
 let obj2;
 
 const InputsDirection2 = (props) => {
+
   const dispatch = useDispatch();
   
   const [showTooltip, setShowTooltip] = useState(false);
 
   const setInputWhere__value = props.setInputWhere;
+
+  const inputWhere = props.inputWhere;
+
   const cities = props.cities;
 
   const handleChangeWhere = (e) => {
@@ -61,6 +65,7 @@ const InputsDirection2 = (props) => {
       { showTooltip && <Tooltip 
         cities={cities}
         onClickA={onClickA}
+        inputWhere={inputWhere}
       /> }
     </div>
   );

@@ -1,7 +1,7 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
-const FetchCity = createAsyncThunk(
-  'citiesSearch/FetchCity',
+const fetchCity = createAsyncThunk(
+  'citiesSearch/fetchCity',
   async (part, thunkAPI) => {    // console.log(part);
     try {
       if (part === undefined) {
@@ -15,7 +15,7 @@ const FetchCity = createAsyncThunk(
       } else {
         const data = await response.json();
         if(data === '' || data.length === 0) {
-          console.log('data === нет || data.length === 0');
+          // console.log('data === нет || data.length === 0');
           // return;
         }
         
@@ -27,4 +27,4 @@ const FetchCity = createAsyncThunk(
   }
 );
 
-export default FetchCity;
+export default fetchCity;

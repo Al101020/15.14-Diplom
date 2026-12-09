@@ -1,30 +1,52 @@
 import './menu.css';
+import { useEffect, useState} from 'react';
+import { useLocation } from 'react-router-dom';
 
 import { Link } from 'react-router-dom';
 
 import { useNavigate } from 'react-router-dom';
 
 
-const Menu = (e) => {
-  // function handleSuccess() {    // console.log(e);
-  //   // navigate('/#how-it-works')
-  // };  // onClick={handleSuccess}
+
+
+
+const Menu = () => {
+  const [isHomePage, setIsHomePage] = useState(true);
+  const navigate = useNavigate();
+  const location = useLocation();  //
+
+  const handleSuccess = () => { // const handleSuccess = (event)
+    // event.preventDefault();
+    // console.log('Pathname:', location.pathname); // Текущий путь
+    // console.log('Hash:', location.hash);         // Текущий хэш
+    // console.log('Key:', location.key);
+
+    // const isHome = location.pathname === '/';
+    // console.log(isHome);
+  };
+
+  useEffect(() => {
+    // Проверяем, что мы действительно на главной странице
+    if (location.pathname === '/') {
+      console.log('Мы на главной странице');
+    }
+  }, [isHomePage]);
+
   return (
     <nav className='menu'>
       <ul className='menu__list'>
         <li className='menu__item'>
-          <Link to='/#about-us' className='menu__link'>О нас</Link>
-          {/* <a href='/#about-us' className="menu__link">О нас</a> */}
+          <Link to='/#about-us' className='menu__link' onClick={handleSuccess}>О нас</Link>
         </li>
         <li className='menu__item'>
-          <Link to='/#how-it-works' className='menu__link'>Как это работает</Link>
+          <Link to='/#how-it-works' className='menu__link' onClick={handleSuccess}>Как это работает</Link>
         </li>
         <li className='menu__item'>
-          <Link to='/#feedback' className='menu__link'>Отзывы</Link>
+          <Link to='/#feedback' className='menu__link' onClick={handleSuccess}>Отзывы</Link>
         </li>
         <li className='menu__item'>
           {/* <Link to='#footer' className='menu__link'>Контакты</Link> */}
-          <a href='/#footer' className="menu__link">Контакты</a>
+          <a href='#footer' className='menu__link' onClick={handleSuccess}>Контакты</a>
         </li>
       </ul>
     </nav>
