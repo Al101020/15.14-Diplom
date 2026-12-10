@@ -8,7 +8,7 @@ const RightSide = () => {
   const { direction } = useSelector((state) => state.direction);
 
   const { isLoading } = useSelector((state) => state.direction);
-  console.log(isLoading);
+  // console.log(isLoading); // isLoading -> загружается
 
   if (isLoading) {
     return (

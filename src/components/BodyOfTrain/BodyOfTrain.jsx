@@ -1,7 +1,7 @@
 import './BodyOfTrain.css';
 
-import LeftSide from './leftSide/LeftSide';
-import RightSide from './leftSide/RightSide';
+import LeftSide from './side/LeftSide';
+import RightSide from './side/RightSide';
 
 const BodyOfTrain = () => {
 
