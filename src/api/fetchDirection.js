@@ -11,21 +11,23 @@ const fetchDirection = createAsyncThunk(
 
       const idCityFrom = objDirection.idCityFrom;      // console.log(idCityFrom);
       const idCityTo = objDirection.idCityTo;      // console.log(idCityTo);
-      const DateFrom = objDirection.DateFrom;      // console.log(DateFrom);
-      const DateTo = objDirection.DateTo;      // console.log(DateTo);
+      const dateFrom = objDirection.DateFrom;      // console.log(DateFrom);
+      const dateTo = objDirection.DateTo;      // console.log(DateTo);
 
       let url;
 
-      if (idCityFrom && idCityTo && DateFrom && DateTo) {
-        url = `https://students.netoservices.ru/fe-diplom/routes?from_city_id=${objDirection.idCityFrom}&to_city_id=${objDirection.idCityTo}&date_start=${objDirection.DateFrom}&date_end=${objDirection.DateTo}`;
-        // console.log(`?from_city_id=${objDirection.idCityFrom}&to_city_id=${objDirection.idCityTo}&date_start=${objDirection.DateFrom}&date_end=${objDirection.DateTo}`);
-      } else if (idCityFrom && idCityTo && DateFrom) {
-        url = `https://students.netoservices.ru/fe-diplom/routes?from_city_id=${objDirection.idCityFrom}&to_city_id=${objDirection.idCityTo}&date_start=${objDirection.DateFrom}`;
-        // console.log(`?from_city_id=${objDirection.idCityFrom}&to_city_id=${objDirection.idCityTo}&date_start=${objDirection.DateFrom}`);
+      if (idCityFrom && idCityTo && dateFrom && dateTo) {
+        url = `https://students.netoservices.ru/fe-diplom/routes?from_city_id=${objDirection.idCityFrom}&to_city_id=${objDirection.idCityTo}&date_start=${objDirection.dateFrom}&date_end=${objDirection.dateTo}`;
+      } else if (idCityFrom && idCityTo && dateFrom) {
+        url = `https://students.netoservices.ru/fe-diplom/routes?from_city_id=${objDirection.idCityFrom}&to_city_id=${objDirection.idCityTo}&date_start=${objDirection.dateFrom}`;
+      } else if (idCityFrom && idCityTo && dateTo) {
+        url = `https://students.netoservices.ru/fe-diplom/routes?from_city_id=${objDirection.idCityFrom}&to_city_id=${objDirection.idCityTo}&date_start=${objDirection.dateFrom}`;
       } else if (idCityFrom && idCityTo) {
         url = `https://students.netoservices.ru/fe-diplom/routes?from_city_id=${objDirection.idCityFrom}&to_city_id=${objDirection.idCityTo}`;
-        // console.log(`?from_city_id=${objDirection.idCityFrom}&to_city_id=${objDirection.idCityTo}`);
       }
+// console.log(`?from_city_id=${objDirection.idCityFrom}&to_city_id=${objDirection.idCityTo}`);
+// console.log(`?from_city_id=${objDirection.idCityFrom}&to_city_id=${objDirection.idCityTo}&date_start=${objDirection.DateFrom}`);
+// console.log(`?from_city_id=${objDirection.idCityFrom}&to_city_id=${objDirection.idCityTo}&date_start=${objDirection.DateFrom}&date_end=${objDirection.DateTo}`);
 
       const response = 
       await fetch(url);

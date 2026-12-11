@@ -2,6 +2,7 @@ import './trainSearchForm.css';
 
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { dateFrom, dateTo } from '../../../reducer/directionSlice';
 
 import InputsDirection1 from './inputsDirections/InputsDirection1';
 import InputsDirection2 from './inputsDirections/InputsDirection2';
@@ -94,11 +95,14 @@ const TrainSearchForm = () => {
       idCityTo: objCity2.idCity,
       DateFrom: inputDateWhereFrom__value, // inputDateWhereFrom__value
       DateTo: inputDateWhere__value, // inputDateWhere__value
-    }    // console.log(objDirection);    // console.log(objDirection.DateTo);
+    }    
+    console.log(objDirection);    // console.log(objDirection.DateTo);
+
 
         // Теперь нужно сделать запрос fetch
-    dispatch(fetchDirection(objDirection));
-    
+    dispatch(fetchDirection(objDirection));// dispatch(citiesReset());
+    dispatch(dateFrom(inputDateWhereFrom__value));
+    dispatch(dateTo(inputDateWhere__value));
     navigate('/ChoiceOfTrain'); // Переходим на страницу
   };
 

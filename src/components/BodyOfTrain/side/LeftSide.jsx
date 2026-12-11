@@ -1,4 +1,14 @@
+import { useSelector } from 'react-redux'; // useDispatch, 
+
 const LeftSide = () => {
+  //
+  const { dateFrom } = useSelector((state) => state.direction); //.dates.from 
+  // const dateFrom = (state) => state.direction.dates.from;
+  console.log(dateFrom);
+
+  const { direction } = useSelector((state) => state.direction);
+  // console.log(direction);
+  //
   return (
     <div className='left-side'>
         <div className='selection-panel'>
