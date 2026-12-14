@@ -16,6 +16,12 @@ const RightSide = () => {
         <Loading />
       </div>
     );
+  } else if (!direction.items) {
+    return (
+      <div className='right-side'>
+        <div className='red'>Ничего не найдено</div>
+      </div>
+    );
   }
 
   return (

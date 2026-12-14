@@ -71,7 +71,7 @@ const TrainSearchForm = () => {
     if (inputDateWhereFrom__value === '') {
       return;
     }
-    console.log(inputDateWhereFrom__value);
+    // console.log(inputDateWhereFrom__value);
   }, [inputDateWhereFrom__value]); 
   
   // useEffect(() => {
@@ -93,10 +93,10 @@ const TrainSearchForm = () => {
       idCityFrom: objCity1.idCity,
       nameCityTo: objCity2.nameCity,
       idCityTo: objCity2.idCity,
-      DateFrom: inputDateWhereFrom__value, // inputDateWhereFrom__value
-      DateTo: inputDateWhere__value, // inputDateWhere__value
+      dateFrom: inputDateWhereFrom__value, // inputDateWhereFrom__value
+      dateTo: inputDateWhere__value, // inputDateWhere__value
     }    
-    console.log(objDirection);    // console.log(objDirection.DateTo);
+    // console.log(objDirection);    // console.log(objDirection.DateTo);
 
 
         // Теперь нужно сделать запрос fetch

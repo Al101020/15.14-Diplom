@@ -25,16 +25,16 @@ const directionSlice = createSlice({
     },
     directionArr: (state, action) => {
       state.direction = action.payload;
-      console.log(action.payload);
+      // console.log(action.payload);
     },
     reset: () => initialState,
     dateFrom: (state, action) => {
       state.dates.from = action.payload;
-      console.log(action.payload);
+      // console.log(action.payload);
     },
     dateTo: (state, action) => {
       state.dates.to = action.payload;
-      console.log(action.payload);
+      // console.log(action.payload);
     },
   },
   extraReducers: (builder) => {
