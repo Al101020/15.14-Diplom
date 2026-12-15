@@ -15,8 +15,8 @@ const Menu = () => {
     }
   }, [clickMemu]);
 
-  const handleSuccess = (event) => { //  //const handleSuccess = ()
-    event.preventDefault();
+  const handleSuccess = () => { //  //const handleSuccess => (event)
+    // event.preventDefault();
     setClickMemu(true);
   };
 

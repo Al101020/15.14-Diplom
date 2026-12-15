@@ -3,7 +3,7 @@ import train from '../../assets/train.svg'; // import logo from '../../assets/lo
 const ItemTrain = (props) => {//   console.log(props);
   
   const items = props.items;
-  // console.log(items);
+  console.log(items);
 
   return (
     <>
@@ -18,22 +18,26 @@ const ItemTrain = (props) => {//   console.log(props);
         return (
           <div className='item-train' key={index}>
             <div className='train'>
-              <img src={train} alt='train' className='imageTrain'></img>
-              <div className='nameTrain'>{item.departure.train.name}</div>
-              <div className='infoTrain'>
+              <img src={train} alt='train' className='image-train'></img>
+              <div className='name-train'>{item.departure.train.name}</div>
+              <div className='info-train'>
                 <p>{item.departure.from.city.name} → </p>
                 <p>{item.departure.to.city.name}</p>
               </div>
             </div>
-            <div className='timeTrain'>
-              <div className='infoTrain'>
+            <div className='time-train'>
+              <div className='info-train'>
                 <p>{item.departure.from.datetime}</p>
                 <p><strong>{objDateFrom.toDateString()}</strong></p>
                 <p>{item.departure.from.city.name} → </p>
-                
               </div>
             </div>
-            <div className='priceTrain'></div>
+            <div className='price-train'>
+              <div className='price-train-line'><div>Сидячий</div><div>Сидячий</div></div>
+              <div className='price-train-line'><div>Плацкарт</div></div>
+              <div className='price-train-line'><div>Купе</div></div>
+              <button>Выбрать места</button>
+            </div>
           </div>
         );
       })}
