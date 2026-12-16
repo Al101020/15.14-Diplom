@@ -3,11 +3,14 @@ import './tooltip.css';
 import Loading from '../../../Loading/Loading';
 
 
-const Tooltip = (props) => {
+const Tooltip1 = (props) => {
+  //
+  // console.log(props);
+  //
   const cities = props.cities;
   const onClickA = props.onClickA;  
 
-  const { isLoading, isError, error } = useSelector(state => state.cities);
+  const { isLoading, isError, error } = useSelector(state => state.cities1);
 
   //
   // const inputWhereFrom = props.inputWhereFrom;
@@ -16,7 +19,7 @@ const Tooltip = (props) => {
   //   console.log(inputWhereFrom);
   // }
 
-  const { theSearchIsEqualToZero } = useSelector(state => state.cities);
+  const { theSearchIsEqualToZero } = useSelector(state => state.cities1);
 
   if (theSearchIsEqualToZero) {
     return (
@@ -28,6 +31,12 @@ const Tooltip = (props) => {
     return (
       <div className='tooltip'>
         <Loading />
+      </div>    
+    );
+  } else if (isError) {
+    return (
+      <div className='tooltip'>
+        <div>{error}</div>
       </div>    
     );
   } else if (cities.length === 0 ) {
@@ -60,4 +69,4 @@ const Tooltip = (props) => {
   };
 };
 
-export default Tooltip;
+export default Tooltip1;

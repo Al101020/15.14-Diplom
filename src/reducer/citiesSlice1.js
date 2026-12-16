@@ -1,16 +1,16 @@
 import { createSlice } from '@reduxjs/toolkit';// import fetchCity from '../api/fetchCity';
-import fetchCity from '../api/fetchCity';
+import fetchCity1 from '../api/fetchCity1';
 
 const initialState = {
-  cities: [],
+  cities1: [],
   isLoading: false,
   isError: false,
   error: '',
   theSearchIsEqualToZero: false,
 };
 
-const citiesSlice = createSlice({
-  name: 'citiesSearch',
+const citiesSlice1 = createSlice({
+  name: 'citiesSearch1',
   initialState,
   reducers: {
     clearError: (state) => {
@@ -18,7 +18,7 @@ const citiesSlice = createSlice({
       state.error = '';
     },
     citiesArr: (state, action) => {
-      state.cities = action.payload;
+      state.cities1 = action.payload;
       console.log(action.payload);
     },
     citiesReset: () => initialState,
@@ -26,14 +26,14 @@ const citiesSlice = createSlice({
   extraReducers: (builder) => {
     builder
       // Обработка начала загрузки (pending)
-      .addCase(fetchCity.pending, (state) => {        // console.log('Обработка начала загрузки (pending)');
+      .addCase(fetchCity1.pending, (state) => {        // console.log('Обработка начала загрузки (pending)');
         state.theSearchIsEqualToZero = false; // обнуляем
         state.isLoading = true;
         state.isError = false; // Сбрасываем флаг ошибки при новом запросе
         state.error = '';
       })
       // Обработка успешной загрузки (fulfilled)
-      .addCase(fetchCity.fulfilled, (state, action) => { // console.log('Обработка успешной загрузки (fulfilled)');
+      .addCase(fetchCity1.fulfilled, (state, action) => { // console.log('Обработка успешной загрузки (fulfilled)');
         state.isLoading = false;
         state.isError = false;
         
@@ -46,10 +46,10 @@ const citiesSlice = createSlice({
           state.theSearchIsEqualToZero = true;
         };        
 
-        state.cities = action.payload;
+        state.cities1 = action.payload;
       })
       // Обработка ошибки (rejected)
-      .addCase(fetchCity.rejected, (state, action) => {
+      .addCase(fetchCity1.rejected, (state, action) => {
         console.log('Обработка ошибки (rejected)');
         state.isLoading = false;
         state.isError = true;
@@ -58,5 +58,5 @@ const citiesSlice = createSlice({
   },
 });
 
-export const { clearError, citiesArr, citiesReset } = citiesSlice.actions;
-export default citiesSlice.reducer;
+export const { clearError, citiesArr, citiesReset } = citiesSlice1.actions;
+export default citiesSlice1.reducer;

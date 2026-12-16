@@ -1,14 +1,15 @@
 import {  useDispatch } from 'react-redux'; // , useSelector
-import { citiesReset } from '../../../../../reducer/citiesSlice';
+import { citiesReset } from '../../../../../reducer/_citiesSlice';
 
-function Input(props) {  // console.log(props);
+function Input(props) {  
+  // console.log(props);
 
   const dispatch = useDispatch();
 
   // const { cities } = useSelector((state) => state.cities);
   // console.log(cities);
 
-  const funct = props.props.funct.handleChangeWhere;
+  const funct = props.props.funct.handleChange;  // console.log(funct);
   const functShowT = props.props.functShowT;//.setShowTooltip  // console.log(functShowT);
 
   // Обработчик: показать подсказку при получении фокуса
@@ -22,7 +23,6 @@ function Input(props) {  // console.log(props);
       functShowT.setShowTooltip(false);
       dispatch(citiesReset());      // console.log(cities);
     }, 100);
-
   };
 
   return (

@@ -10,13 +10,32 @@ import InputsDirection2 from './inputsDirections/InputsDirection2';
 import InputDateWhere from './inputData/InputDateWhere';
 import InputDateWhereFrom from './inputData/InputDateWhereFrom';
 
-import fetchCity from '../../../api/fetchCity';
+import fetchCity1 from '../../../api/fetchCity1';
+// import fetchCity2 from '../../../api/fetchCity2';
+
 import fetchDirection from '../../../api/fetchDirection';
 
 import { useNavigate } from 'react-router-dom';
 
 const TrainSearchForm = () => {
-  const { cities } = useSelector((state) => state.cities);  // console.log(cities);
+  const { cities1 } = useSelector((state) => state.cities1);    // console.log(cities1);
+  const { cities2 } = useSelector((state) => state.cities2);    // console.log(cities2);
+  
+  useEffect(() => {
+    if (cities1.length === 0) {
+      return;
+    }
+    console.log(cities1);
+  }, [cities1]);
+
+  useEffect(() => {
+    if (cities2.length === 0) {
+      return;
+    }
+    console.log(cities2);
+  }, [cities2]);
+  // //
+
   const { objCity1 } = useSelector((state) => state.objCity1);  // console.log(city1); // undefined
   const { objCity2 } = useSelector((state) => state.objCity2);  // console.log(city2); // undefined
   const { direction } = useSelector((state) => state.direction);
@@ -25,7 +44,6 @@ const TrainSearchForm = () => {
 
   const navigate = useNavigate();
 
-  // Инпуты
   const [inputWhereFrom__value, setInputWhereFrom__value] = useState('');
   const [inputWhere__value, setInputWhere__value] = useState('');
   
@@ -33,15 +51,13 @@ const TrainSearchForm = () => {
   useEffect(() => {
     if (objCity1 === null) {
       return;
-    }
-    // console.log(objCity1);
+    }    // console.log(objCity1);
   }, [objCity1]);
 
   useEffect(() => {
     if (objCity2 === null) {
       return;
-    }
-    // console.log(objCity2);
+    }    // console.log(objCity2);
   }, [objCity2]);
 
   // - direction
@@ -53,14 +69,14 @@ const TrainSearchForm = () => {
     if (inputWhereFrom__value === '' || inputWhereFrom__value.length === 0) {
       return;
     }; 
-    dispatch(fetchCity(inputWhereFrom__value));
+    dispatch(fetchCity1(inputWhereFrom__value));
   }, [inputWhereFrom__value]);
 
   useEffect(() => {
     if (inputWhere__value === '' || inputWhere__value.length === 0) {
       return;
     }    
-    dispatch(fetchCity(inputWhere__value));
+    dispatch(fetchCity2(inputWhere__value));
   }, [inputWhere__value]);
 
   const [inputDateWhereFrom__value, setInputDateWhereFrom__value] = useState('');
@@ -106,6 +122,7 @@ const TrainSearchForm = () => {
     navigate('/ChoiceOfTrain'); // Переходим на страницу
   };
 
+  // setInputWhereFrom__value
   return (
     <>
       <form className='form-search' onSubmit={handleOnSubmit}>
@@ -115,13 +132,13 @@ const TrainSearchForm = () => {
             <InputsDirection1
               setInputWhereFrom={setInputWhereFrom__value} 
               inputWhereFrom={inputWhereFrom__value}
-              cities={cities}
+              cities={cities1}
               // objCity1={objCity1}
              />
             <InputsDirection2 
               setInputWhere={setInputWhere__value} 
               inputWhere={inputWhere__value}
-              cities={cities}
+              cities={cities2}
              />
           </div>
         </div>

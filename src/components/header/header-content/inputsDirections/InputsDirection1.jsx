@@ -3,30 +3,36 @@ import {  useDispatch } from 'react-redux'; // , useSelector
 import { cityAdd } from '../../../../reducer/city1Slice';
 
 import Input from './Input/Input';
-import Tooltip from './Tooltip';
+import Tooltip1 from './Tooltip1';
 
-let obj1;
+// let obj1;
 
-const InputsDirection1 = (props) => {   // console.log(props);
+const InputsDirection1 = (props) => {
+  //
+  // console.log(props);
+  //
 
   const dispatch = useDispatch();
 
   const [showTooltip, setShowTooltip] = useState(false);
+  const [obj1, setObj1] = useState(null); //
   
   const setInputWhereFrom__value = props.setInputWhereFrom;
   
   const inputWhereFrom = props.inputWhereFrom;
  
   const cities = props.cities;
+  // console.log(cities);
 
-  const handleChangeWhere = (e) => {    // console.log('handleChangeWhere');
+  const handleChange = (e) => {    // console.log('handleChangeWhere');
+    // console.log('внесены изменения');
     setInputWhereFrom__value(e.target.value);
   };
 
   const props1 = {
     id: 'InputDirection1',
     placeholder: 'От куда',
-    funct: {handleChangeWhere},
+    funct: {handleChange},
     functShowT: {setShowTooltip},
   };
 
@@ -42,17 +48,21 @@ const InputsDirection1 = (props) => {   // console.log(props);
     }
   }, [obj1]);
 
-  const onClickA = (e) => {    // console.log('- начало-onClickA -');
+  const onClickA = (e) => {    
+    // //
+    // console.log(e.target.parentElement.children[0].textContent);
+    // console.log('- начало-onClickA, выбран город -');
+    // //
     const target = e.target;
     const li = e.target.parentElement;
 
     const nameCity = li.children[0].innerHTML;
     const idCity = li.children[1].innerHTML;
     
-    obj1 = {
+    setObj1({
       nameCity: nameCity,
       idCity: idCity,     
-    }; // присваеваем новое значене obj1 и через useEffect Ложим объект в хранилище
+    }); // присваеваем новое значене obj1 и через useEffect Ложим объект в хранилище
       
         // Подставляем выбранное значение в инпут
     const input = target.closest('.div-input__direction').children[0];
@@ -62,7 +72,7 @@ const InputsDirection1 = (props) => {   // console.log(props);
   return (
     <div className='div-input__direction' style={{ position: 'relative' }}>
       <Input props={props1} />
-      { showTooltip && <Tooltip 
+      { showTooltip && <Tooltip1 
         cities={cities}
         onClickA={onClickA}
         inputWhereFrom={inputWhereFrom}
