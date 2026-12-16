@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react';
 import {  useDispatch } from 'react-redux'; // , useSelector
 import { cityAdd } from '../../../../reducer/city2Slice';
 
-import Input from './Input/Input';
-import Tooltip from './_Tooltip';
+import Input from './Input/Input1';
+import Tooltip2 from './Tooltip2';
 
 // let obj2;
 
@@ -72,7 +72,7 @@ const InputsDirection2 = (props) => {
   return (
     <div className='div-input__direction' style={{ position: 'relative' }}>
       <Input props={props2} />
-      { showTooltip && <Tooltip 
+      { showTooltip && <Tooltip2 
         cities={cities}
         onClickA={onClickA}
         inputWhere={inputWhere}

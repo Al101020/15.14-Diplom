@@ -11,7 +11,7 @@ import InputDateWhere from './inputData/InputDateWhere';
 import InputDateWhereFrom from './inputData/InputDateWhereFrom';
 
 import fetchCity1 from '../../../api/fetchCity1';
-// import fetchCity2 from '../../../api/fetchCity2';
+import fetchCity2 from '../../../api/fetchCity2';
 
 import fetchDirection from '../../../api/fetchDirection';
 

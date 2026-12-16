@@ -1,5 +1,5 @@
 import {  useDispatch } from 'react-redux'; // , useSelector
-import { citiesReset } from '../../../../../reducer/_citiesSlice';
+import { citiesReset } from '../../../../../reducer/citiesSlice1';
 
 function Input(props) {  
   // console.log(props);

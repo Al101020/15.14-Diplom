@@ -10,7 +10,7 @@ const Tooltip = (props) => {
   const cities = props.cities;
   const onClickA = props.onClickA;  
 
-  const { isLoading, isError, error } = useSelector(state => state.cities);
+  const { isLoading, isError, error } = useSelector(state => state.cities2);
 
   //
   // const inputWhereFrom = props.inputWhereFrom;
@@ -19,7 +19,7 @@ const Tooltip = (props) => {
   //   console.log(inputWhereFrom);
   // }
 
-  const { theSearchIsEqualToZero } = useSelector(state => state.cities);
+  const { theSearchIsEqualToZero } = useSelector(state => state.cities2);
 
   if (theSearchIsEqualToZero) {
     return (

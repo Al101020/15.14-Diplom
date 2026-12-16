@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import {  useDispatch } from 'react-redux'; // , useSelector
 import { cityAdd } from '../../../../reducer/city1Slice';
 
-import Input from './Input/Input';
+import Input from './Input/Input1';
 import Tooltip1 from './Tooltip1';
 
 // let obj1;
