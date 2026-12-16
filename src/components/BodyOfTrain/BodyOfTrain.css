@@ -9,10 +9,7 @@
 .left-side {
   min-width: 250px;
   min-height: 50px;
-  /* border: 1px solid black; */
   margin: 0 5px 0 0;
-  padding: 0 auto;
-  /* text-align: center; */
 }
 
 .left-side .selection-panel {
@@ -29,10 +26,8 @@
 }
 
 .right-side {
-  /* min-width: 550px; */
   width: 100%;
   min-height: 50px;
-  /* border: 1px solid black; */
   margin: 0 0 0 5px;
 }
 
@@ -47,10 +42,8 @@
 .item-train {
   display: flex;
   margin: 5px 0;
-  /* padding: 5px; */
   background-color: white;
   border: 1px solid grey;
-  /* border-radius: 4px; */
 }
 
 .train {
@@ -83,8 +76,7 @@
   margin: 0 0 15px 0;
 }
 
-.info-train {
-  /* font-size: 75%; */
+.info-train {  /* font-size: 75%; */
   font-size: 10px;
   text-transform: uppercase;
 }

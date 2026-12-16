@@ -24,8 +24,7 @@ const InputsDirection1 = (props) => {
   const cities = props.cities;
   // console.log(cities);
 
-  const handleChange = (e) => {    // console.log('handleChangeWhere');
-    // console.log('внесены изменения');
+  const handleChange = (e) => {    // console.log('внесены изменения');
     setInputWhereFrom__value(e.target.value);
   };
 
@@ -56,8 +55,8 @@ const InputsDirection1 = (props) => {
     const target = e.target;
     const li = e.target.parentElement;
 
-    const nameCity = li.children[0].innerHTML;
-    const idCity = li.children[1].innerHTML;
+    const nameCity = li.children[0].textContent;
+    const idCity = li.children[1].textContent;
     
     setObj1({
       nameCity: nameCity,

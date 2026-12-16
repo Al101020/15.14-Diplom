@@ -47,23 +47,22 @@ const InputsDirection2 = (props) => {
     }
   }, [obj2]);
 
-  const onClickA = (e) => {    // console.log('- начало-onClickA -');
+  const onClickA = (e) => {
+    //
+    //
+    //
+    //
     const target = e.target;
     const li = e.target.parentElement;
 
-    const nameCity = li.children[0].innerHTML;
-    const idCity = li.children[1].innerHTML;
+    const nameCity = li.children[0].textContent;
+    const idCity = li.children[1].textContent;
     
     setObj2({
       nameCity: nameCity,
       idCity: idCity,     
     }); // присваеваем новое значене obj1 и через useEffect Ложим объект в хранилище
 
-    // obj2 = {
-    //   nameCity: nameCity,
-    //   idCity: idCity,     
-    // }; // присваеваем новое значене obj1 и через useEffect Ложим объект в хранилище
-      
         // Подставляем выбранное значение в инпут
     const input = target.closest('.div-input__direction').children[0];
     input.value = nameCity;    // console.log(input);
