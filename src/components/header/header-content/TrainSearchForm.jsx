@@ -21,12 +21,12 @@ const TrainSearchForm = () => {
   const { cities1 } = useSelector((state) => state.cities1);    // console.log(cities1);
   const { cities2 } = useSelector((state) => state.cities2);    // console.log(cities2);
   
-  useEffect(() => {
-    if (cities1.length === 0) {
-      return;
-    }
-    console.log(cities1);
-  }, [cities1]);
+  // useEffect(() => {
+  //   if (cities1.length === 0) {
+  //     return;
+  //   }
+  //   console.log(cities1);
+  // }, [cities1]);
 
   useEffect(() => {
     if (cities2.length === 0) {

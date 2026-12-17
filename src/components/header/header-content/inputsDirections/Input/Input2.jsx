@@ -1,7 +1,7 @@
 import {  useDispatch } from 'react-redux'; // , useSelector
 import { citiesReset } from '../../../../../reducer/citiesSlice2';
 
-function Input(props) {  
+function Input2(props) {  
   // console.log(props);
 
   const dispatch = useDispatch();
@@ -45,4 +45,4 @@ function Input(props) {
   );
 };
 
-export default Input;
+export default Input2;

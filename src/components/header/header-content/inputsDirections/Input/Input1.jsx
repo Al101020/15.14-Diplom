@@ -1,7 +1,7 @@
 import {  useDispatch } from 'react-redux'; // , useSelector
 import { citiesReset } from '../../../../../reducer/citiesSlice1';
 
-function Input(props) {  
+function Input1(props) {  
   // console.log(props);
 
   const dispatch = useDispatch();
@@ -22,7 +22,7 @@ function Input(props) {
     setTimeout(() => {
       functShowT.setShowTooltip(false);
       dispatch(citiesReset());      // console.log(cities);
-    }, 100);
+    }, 50);
   };
 
   return (
@@ -45,4 +45,4 @@ function Input(props) {
   );
 };
 
-export default Input;
+export default Input1;
