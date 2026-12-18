@@ -1,17 +1,19 @@
-import { useEffect, useState} from 'react';
+import { useEffect, useState } from 'react'; //
 import { Link } from 'react-router-dom';
+
+import { useLocation } from 'react-router-dom';
 
 import './menu.css';
 import ScrollToSection from './ScrollToSection';
 
 const Menu = () => {
+  const location = useLocation();
   const [clickMemu, setClickMemu] = useState(false);
 
   useEffect(() => {
-    if (clickMemu) {
-      console.log('Кликнули по меню');
+    if (clickMemu) {      // console.log('Кликнули по меню');
       setClickMemu(false);
-      ScrollToSection();
+      ScrollToSection(location);// ScrollToSection(location);
     }
   }, [clickMemu]);
 

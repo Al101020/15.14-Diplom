@@ -1,9 +1,8 @@
 import Logo from '../../../components/logo/Logo';
 
 const FooterBottom = () => {
-
   const toTheTop = () => {
-    window.location.href='#top';
+    window.scrollTo(0, 0);
   };
 
   return (

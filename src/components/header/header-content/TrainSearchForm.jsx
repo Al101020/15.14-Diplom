@@ -28,12 +28,12 @@ const TrainSearchForm = () => {
   //   console.log(cities1);
   // }, [cities1]);
 
-  useEffect(() => {
-    if (cities2.length === 0) {
-      return;
-    }
-    console.log(cities2);
-  }, [cities2]);
+  // useEffect(() => {
+  //   if (cities2.length === 0) {
+  //     return;
+  //   }
+  //   console.log(cities2);
+  // }, [cities2]);
   // //
 
   const { objCity1 } = useSelector((state) => state.objCity1);  // console.log(city1); // undefined
@@ -70,14 +70,14 @@ const TrainSearchForm = () => {
       return;
     }; 
     dispatch(fetchCity1(inputWhereFrom__value));
-  }, [inputWhereFrom__value]);
+  }, [inputWhereFrom__value, dispatch]);
 
   useEffect(() => {
     if (inputWhere__value === '' || inputWhere__value.length === 0) {
       return;
     }    
     dispatch(fetchCity2(inputWhere__value));
-  }, [inputWhere__value]);
+  }, [inputWhere__value, dispatch]);
 
   const [inputDateWhereFrom__value, setInputDateWhereFrom__value] = useState('');
   const [inputDateWhere__value, setInputDateWhere__value] = useState('');

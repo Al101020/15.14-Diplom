@@ -5,37 +5,18 @@ import { cityAdd } from '../../../../reducer/city2Slice';
 import Input2 from './Input/Input2';
 import Tooltip2 from './Tooltip2';
 
-// let obj2;
-
 const InputsDirection2 = (props) => {
-  //
-  // console.log(props);
-  //
 
   const dispatch = useDispatch();
   
   const [showTooltip, setShowTooltip] = useState(false);
-  const [obj2, setObj2] = useState(null); //
+  const [obj2, setObj2] = useState(null);
 
   const setInputWhere__value = props.setInputWhere;
-
   const inputWhere = props.inputWhere;
-
   const cities = props.cities;
-  // console.log(cities);
-
-  const handleChange = (e) => {
-    setInputWhere__value(e.target.value);
-  };
-
-  const props2 = {
-    id: 'InputDirection2',
-    placeholder: 'Куда',
-    funct: {handleChange},
-    functShowT: {setShowTooltip},
-  };
-
-  useEffect(() => {
+  
+    useEffect(() => {
   }, [cities]);
 
   useEffect(() => {
@@ -45,28 +26,33 @@ const InputsDirection2 = (props) => {
     if (obj2) {
       dispatch(cityAdd(obj2));
     }
-  }, [obj2]);
+  }, [obj2, dispatch]);
+    
+  const handleChange = (e) => {
+    setInputWhere__value(e.target.value);
+  };
+
+  const props2 = {
+    id: 'InputDirection2',
+    placeholder: 'Куда',
+    funct: {handleChange},
+    functShowT: {setShowTooltip},
+    obj2: {obj2},
+  };
 
   const onClickA = (e) => {
-    //
-    //
-    //
-    //
-    const target = e.target;
-    const li = e.target.parentElement;
+    const nameCity = e.target.parentElement.children[0].textContent;
+    const idCity = e.target.parentElement.children[1].textContent;
 
-    const nameCity = li.children[0].textContent;
-    const idCity = li.children[1].textContent;
-    
     setObj2({
       nameCity: nameCity,
       idCity: idCity,     
     }); // присваеваем новое значене obj1 и через useEffect Ложим объект в хранилище
 
         // Подставляем выбранное значение в инпут
-    const input = target.closest('.div-input__direction').children[0];
-    input.value = nameCity;    // console.log(input);
-    };    // console.log('- конец-onClickA -');
+    const input = e.target.closest('.div-input__direction').children[0];
+    input.value = nameCity;
+    };
 
   return (
     <div className='div-input__direction' style={{ position: 'relative' }}>

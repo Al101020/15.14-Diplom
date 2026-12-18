@@ -10,7 +10,7 @@ const InputsDirection1 = (props) => {  // console.log(props);
   const dispatch = useDispatch();
 
   const [showTooltip, setShowTooltip] = useState(false);
-  const [obj1, setObj1] = useState(null);
+  const [obj1, setObj1 ] = useState(null);//
   
   const setInputWhereFrom__value = props.setInputWhereFrom;
   const inputWhereFrom = props.inputWhereFrom;
@@ -26,7 +26,7 @@ const InputsDirection1 = (props) => {  // console.log(props);
     if (obj1) {
       dispatch(cityAdd(obj1));
     }
-  }, [obj1]);
+  }, [obj1, dispatch]);
 
   const handleChange = (e) => {    // console.log('внесены изменения');
     setInputWhereFrom__value(e.target.value);
@@ -40,32 +40,19 @@ const InputsDirection1 = (props) => {  // console.log(props);
     obj1: {obj1},
   };
 
+  const onClickA = (e) => {
+    const nameCity = e.target.parentElement.children[0].textContent;
+    const idCity = e.target.parentElement.children[1].textContent;
 
-  const onClickA = () => {    // console.log('- начало-onClickA, выбран город -');
-    
-    if (cities.length === 0) {
-      console.log('- cities.length === 0 -');
-      return;
-    };
-
-    console.log('- cities.length !== 0 -');
-    // //
-    // const target = e.target;
-    // const li = e.target.parentElement;
-
-    // const nameCity = li.children[0].textContent;
-    // const idCity = li.children[1].textContent;
-    
-    // setObj1({
-    //   nameCity: nameCity,
-    //   idCity: idCity,     
-    // }); // присваеваем новое значене obj1 и через useEffect Ложим объект в хранилище
+    setObj1({
+      name: nameCity,
+      idCity: idCity,     
+    }); // присваеваем новое значене obj1 и через useEffect Ложим объект в хранилище
       
     //     // Подставляем выбранное значение в инпут
-    // const input = target.closest('.div-input__direction').children[0];
-    // input.value = nameCity;    // console.log(input);
-    // console.log('- конец-onClickA -');
-  }; // 
+    const input = e.target.closest('.div-input__direction').children[0];
+    input.value = nameCity;
+  };
   
   return (
     <div className='div-input__direction' style={{ position: 'relative' }}>

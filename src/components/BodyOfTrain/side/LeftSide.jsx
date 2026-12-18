@@ -4,10 +4,10 @@ const LeftSide = () => {
   //
   const dateFrom = useSelector((state) => state.direction.dates.from);
   const dateTo = useSelector((state) => state.direction.dates.to);
-  console.log(dateFrom + ' - ' + dateTo);
+  // console.log(dateFrom + ' - ' + dateTo);
 
   const { direction } = useSelector((state) => state.direction);
-  console.log(direction);
+  // console.log(direction);
   //
   return (
     <div className='left-side'>

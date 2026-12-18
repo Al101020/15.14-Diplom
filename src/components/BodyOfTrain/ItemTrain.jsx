@@ -3,7 +3,7 @@ import train from '../../assets/train.svg'; // import logo from '../../assets/lo
 const ItemTrain = (props) => {//   console.log(props);
   
   const items = props.items;
-  console.log(items);
+  // console.log(items);
 
   return (
     <>

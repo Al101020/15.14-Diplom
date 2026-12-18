@@ -22,7 +22,7 @@ function Input2(props) {
     setTimeout(() => {
       functShowT.setShowTooltip(false);
       dispatch(citiesReset());      // console.log(cities);
-    }, 100);
+    }, 150);
   };
 
   return (
